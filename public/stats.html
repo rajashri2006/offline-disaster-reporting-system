@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rescue Statistics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Rescue Statistics</h1>
+    <nav>
+      <a href="/dashboard.html">Dashboard</a>
+      <a href="/unrescued.html">Unrescued map</a>
+      <a class="active" href="/stats.html">Statistics</a>
+      <span id="who" class="muted-light"></span>
+      <button id="logoutBtn" class="small light">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card donut-card">
+      <div id="donut" class="donut"><span id="donutLabel"></span></div>
+      <div>
+        <p><span class="dot green"></span> Rescued: <b id="nRescued">0</b> (<span id="pRescued">0</span>%)</p>
+        <p><span class="dot red"></span> Unrescued: <b id="nWaiting">0</b> (<span id="pWaiting">0</span>%)</p>
+        <p class="muted">Total reports: <b id="nTotal">0</b><br>Average time to rescue: <b id="avgTime">-</b></p>
+      </div>
+    </div>
+
+    <div class="card"><h2>Unrescued by priority</h2><div id="byPriority"></div></div>
+    <div class="card"><h2>Reports by disaster type</h2><div id="byType"></div></div>
+  </main>
+
+  <script type="module" src="/js/stats.js"></script>
+</body>
+</html>

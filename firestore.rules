@@ -1,0 +1,76 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Rescue team = a signed-in user who has a users/{uid} document with role "rescue".
+    // That document can only be created by you in the Firebase console (no one can self-promote).
+    function isRescue() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'rescue';
+    }
+
+    function validNewReport(id) {
+      let d = request.resource.data;
+      return id.matches('[A-Za-z0-9-]{8,64}')
+        && d.keys().hasAll(['ownerUid', 'name', 'disasterType', 'peopleAffected', 'injuries', 'description', 'priority', 'status'])
+        && d.keys().hasOnly(['ownerUid', 'name', 'phone', 'disasterType', 'peopleAffected', 'injuries',
+                             'immediateDanger', 'description', 'location', 'locationUpdatedAt', 'priority',
+                             'status', 'assignedTo', 'createdAtDevice', 'receivedAt', 'updatedAt'])
+        && d.ownerUid == request.auth.uid
+        && d.status == 'Pending'
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.description is string && d.description.size() > 0 && d.description.size() <= 1000
+        && (!('phone' in d) || (d.phone is string && d.phone.size() <= 20))
+        && d.disasterType in ['flood', 'earthquake', 'cyclone', 'fire', 'landslide', 'building-collapse', 'other']
+        && d.injuries in ['none', 'minor', 'severe']
+        && d.priority in ['Critical', 'High', 'Normal']
+        && d.peopleAffected is int && d.peopleAffected >= 1 && d.peopleAffected <= 10000
+        && (d.location == null || d.location is map)
+        && d.receivedAt == request.time;
+    }
+
+    // Each user may read only their own role document. Nobody can write it from the app.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Live positions of rescue teams.
+    match /teams/{uid} {
+      allow read: if isRescue();
+      allow write: if isRescue() && request.auth.uid == uid;
+    }
+
+    match /reports/{reportId} {
+      // A victim can read their own report by its random, unguessable id (to see the status).
+      allow get: if true;
+      // Only rescue team members can list/query all reports.
+      allow list: if isRescue();
+
+      // Victims (anonymous sign-in) can create a report that passes validation.
+      allow create: if signedIn() && validNewReport(reportId);
+
+      allow update: if
+        // Rescue team: may change status / assignment only.
+        (isRescue()
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['status', 'assignedTo', 'updatedAt', 'rescuedAt', 'rescuedBy'])
+          && request.resource.data.status in ['Pending', 'Assigned', 'Resolved'])
+        ||
+        // Report owner: may only update the live location, and only while not rescued.
+        (signedIn()
+          && resource.data.ownerUid == request.auth.uid
+          && resource.data.status != 'Resolved'
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['location', 'locationUpdatedAt']));
+
+      allow delete: if false;
+    }
+  }
+}

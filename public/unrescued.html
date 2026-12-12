@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unrescued Victims Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Unrescued Victims</h1>
+    <nav>
+      <a href="/dashboard.html">Dashboard</a>
+      <a class="active" href="/unrescued.html">Unrescued map</a>
+      <a href="/stats.html">Statistics</a>
+      <span id="who" class="muted-light"></span>
+      <button id="logoutBtn" class="small light">Log out</button>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <div class="stats" id="stats"></div>
+    <div id="bigmap"></div>
+    <p class="muted">
+      Only victims who are still waiting are shown. A marker disappears automatically the moment a rescue team marks that victim as rescued.
+      Blue dots are rescue teams.
+    </p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/unrescued.js"></script>
+</body>
+</html>

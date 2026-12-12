@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rescue Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Rescue Dashboard</h1>
+    <nav>
+      <a class="active" href="/dashboard.html">Dashboard</a>
+      <a href="/unrescued.html">Unrescued map</a>
+      <a href="/stats.html">Statistics</a>
+      <span id="who" class="muted-light"></span>
+      <button id="logoutBtn" class="small light">Log out</button>
+    </nav>
+  </header>
+
+  <main class="wide">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <select id="fStatus">
+        <option value="open">Open (not rescued)</option>
+        <option value="Pending">Pending</option>
+        <option value="Assigned">Assigned</option>
+        <option value="Resolved">Rescued</option>
+        <option value="all">All</option>
+      </select>
+      <button id="shareBtn" class="secondary small">Share my team location</button>
+      <span class="muted" id="teamMsg"></span>
+    </div>
+    <div class="layout">
+      <div id="list"></div>
+      <div id="map"></div>
+    </div>
+    <p class="muted">Red/orange/grey dots = victims by priority. Blue dots = rescue teams sharing their location.</p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>
