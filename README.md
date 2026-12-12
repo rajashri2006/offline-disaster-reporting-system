@@ -1,4 +1,9 @@
-# Offline Disaster Reporting and Emergency Communication System (Firebase edition)
+# Offline Disaster Reporting and Emergency Communication System
+
+**Live app:** https://mini-project-5d70a.web.app
+**Rescue dashboard:** https://mini-project-5d70a.web.app/dashboard.html (login required, accounts are created by the project owner)
+
+An offline-first Progressive Web App that lets victims report emergencies without internet and syncs to Firebase when connectivity returns.
 
 Offline-first PWA. Victims report with no internet; reports are saved in IndexedDB and uploaded to Firebase Firestore when connectivity returns. Rescue teams see everything live.
 
