@@ -2,7 +2,6 @@
 
 Offline-first PWA. Victims report with no internet; reports are saved in IndexedDB and uploaded to Firebase Firestore when connectivity returns. Rescue teams see everything live.
 
-> College project. Not a replacement for official emergency helplines (India: 112).
 
 ## Pages
 | Page | Who | What |
