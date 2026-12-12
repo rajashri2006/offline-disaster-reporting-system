@@ -70,3 +70,25 @@ Test the victim page and the rescue pages in different browsers (or one normal a
 - Priority is calculated on the device; with a paid plan a Cloud Function could recompute it on the server.
 - Two phones with zero connectivity cannot message each other from a browser (needs a local Wi-Fi relay or Bluetooth mesh).
 - Free-tier limits: 50,000 reads and 20,000 writes per day on Firestore. Enough for a demo and small trials.
+
+## Screenshots
+
+### Victim page
+<img width="1892" height="976" alt="Screenshot 2026-12-12 215426" src="https://github.com/user-attachments/assets/6c113af1-ff45-4a8e-b591-fa7f5e71d494" />
+
+
+### Rescue dashboard
+<img width="1917" height="976" alt="Screenshot 2026-12-12 215939" src="https://github.com/user-attachments/assets/ec9ae623-2b41-4a52-b2ad-306e67531aa4" />
+
+
+### Unrescued victims map
+<img width="1917" height="975" alt="Screenshot 2026-12-12 220008" src="https://github.com/user-attachments/assets/9001f5fe-8480-4013-9c4c-06a21510d003" />
+
+
+### Statistics
+<img width="1917" height="981" alt="Screenshot 2026-12-12 220016" src="https://github.com/user-attachments/assets/d57ad63d-793f-4cc8-aa6a-5f0430dfb267" />
+
+
+### Offline mode
+<img width="1917" height="808" alt="image" src="https://github.com/user-attachments/assets/8cba3878-353e-4436-b25d-216a4cc52faa" />
+
